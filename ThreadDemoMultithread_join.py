@@ -1,0 +1,34 @@
+import threading
+import time
+def SumEven(No):
+    Sum=0
+    print("SumEven thread started")
+    for i in range (2,No,2):
+        Sum = Sum + i
+    print("sum of odd element:",Sum)
+
+ 
+def SumOdd(No):
+    Sum=0
+    print("SumOdd thread started")
+    for i in range (1,No,2):
+        Sum = Sum + i
+    print("sum of odd element:",Sum)
+
+def main():
+    print("main thread started")
+    start_time=time.perf_counter()
+
+    t1 = threading.Thread(target=SumEven,args=(90000))
+    t2 = threading.Thread(target=SumEven,args=(90000))
+    
+    t1.start()
+    t2.start()
+    
+    end_time=time.perf_counter()
+    print("main thread terminated....")
+    print(f"Time required :{end_time-start_time:.4f}")  # f for foramting print # .4 means after decimal point only get 4 numbers
+    
+
+if __name__ == "__main__":
+ main()
